@@ -1,0 +1,111 @@
+{
+  "reference_plant": {
+    "t_per_yr": 42000.0,
+    "full_load_h": 8000.0,
+    "electrolyser_MW": 56.3507106666247
+  },
+  "synthesis_plant_MEUR": {
+    "turton": {
+      "bare_module": 17.97064113498856,
+      "contingency_and_fee_18pct": 3.234715404297941,
+      "site_and_offsites_50pct_of_base": 6.778332712122504,
+      "total": 27.983689251409004
+    },
+    "towler": {
+      "isbl": 27.2153212242631,
+      "osbl_30pct": 8.16459636727893,
+      "engineering_30pct": 10.61397527746261,
+      "contingency_10pct": 3.5379917591542034,
+      "total": 49.53188462815884
+    },
+    "danish_energy_agency": 49.11195625,
+    "base_mean_of_turton_and_towler": 38.75778693978393
+  },
+  "ratio_to_base": {
+    "turton": 0.7220146314051906,
+    "towler": 1.2779853685948093,
+    "danish_energy_agency": 1.2671506844883285
+  },
+  "total_capital_MEUR": {
+    "electrolyser": 112.09002121751749,
+    "synthesis_plant": 38.75778693978393,
+    "first_catalyst": 0.9347323193723681,
+    "owners_costs": 7.589127023833689,
+    "total": 159.37166750050747,
+    "low": 129.49514309185105,
+    "high": 195.62580516418117
+  },
+  "electrolyser_share": 0.703324643429238,
+  "kasso_reported_MEUR": 150.0,
+  "difference_to_kasso_pct": 6.24777833367165,
+  "sizing": {
+    "fehe_area_m2": 1123.86103539069,
+    "fehe_min_approach_K": 17.98365833628455,
+    "T_effluent_after_fehe_C": 98.28235966384368,
+    "V-102": {
+      "D_m": 1.1469448346253595,
+      "H_m": 3.8615541611937187,
+      "rho_gas": 29.01131104372673
+    },
+    "V-103": {
+      "D_m": 0.9075538349130671,
+      "H_m": 4.387591659559026,
+      "rho_gas": 4.365020011523679
+    },
+    "column": {
+      "tray_efficiency": 0.4710371078093786,
+      "trays": 88.0,
+      "D_m": 1.4099469503621576,
+      "H_m": 44.480000000000004
+    },
+    "steam_balance_MW": {
+      "reactor_steam": 1.8388352672129569,
+      "fuel_gas_boiler": 2.107368784736383,
+      "reboiler": 3.108734371197213,
+      "surplus": 0.8374696807521267
+    },
+    "cooling_water": {
+      "MW": 8.627340217189232,
+      "L_per_s": 206.39569897581893,
+      "makeup_t_per_t": 2.8305695859540876
+    },
+    "pump_electricity_MWh_per_t": 0.026885660845339224,
+    "fan_electricity_MWh_per_t": 0.019719634782146812
+  },
+  "largest_units_turton_kEUR": [
+    [
+      "CO2 compressor, 4 stages",
+      3041.0
+    ],
+    [
+      "Feed-effluent exchanger",
+      2543.0
+    ],
+    [
+      "Fuel-gas boiler (purge, flash gas, vent)",
+      1671.0
+    ],
+    [
+      "Cooling tower",
+      1522.0
+    ],
+    [
+      "H2 compressor, reciprocating",
+      1398.0
+    ],
+    [
+      "Methanol reactor, boiling-water cooled",
+      1012.0
+    ]
+  ],
+  "for_economics": {
+    "h2_kg": 202.8828466845174,
+    "co2_t": 1.476406109021415,
+    "loop_mwh": 0.2868968800225211,
+    "synth_eur": 38757786.93978392,
+    "catalyst_t": 9.839287572340718,
+    "water_t": 5.187599110173906,
+    "o2_t": 1.6102167873307278,
+    "pumps_fans_mwh": 0.04660529562748604
+  }
+}

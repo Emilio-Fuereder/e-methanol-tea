@@ -1,0 +1,51 @@
+{
+  "dH298_kJ_per_mol": {
+    "R1": -49.05,
+    "R2": 41.13
+  },
+  "K1_graaf_vs_formation_pct_range": [
+    -14.5,
+    -11.9
+  ],
+  "yield_78bar": {
+    "220": {
+      "ideal": 0.3295,
+      "pr": 0.3816
+    },
+    "250": {
+      "ideal": 0.2368,
+      "pr": 0.2711
+    },
+    "280": {
+      "ideal": 0.1504,
+      "pr": 0.172
+    }
+  },
+  "two_phase_region": [
+    {
+      "T_C": 180,
+      "P_bar": 78,
+      "vapour_fraction_at_equilibrium": 0.877
+    },
+    {
+      "T_C": 190,
+      "P_bar": 78,
+      "vapour_fraction_at_equilibrium": 0.994
+    },
+    {
+      "T_C": 180,
+      "P_bar": 100,
+      "vapour_fraction_at_equilibrium": 0.694
+    },
+    {
+      "T_C": 190,
+      "P_bar": 100,
+      "vapour_fraction_at_equilibrium": 0.827
+    },
+    {
+      "T_C": 200,
+      "P_bar": 100,
+      "vapour_fraction_at_equilibrium": 0.957
+    }
+  ]
+}

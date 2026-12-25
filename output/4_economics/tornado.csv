@@ -1,0 +1,28 @@
+key,label,unit,low,base,high,lcom_low,lcom_high,swing
+power,Average DK1 power price over the plant's life,EUR/MWh,55.0,75.0,110.0,1529.339,2065.473,536.133
+eff,Electrolyser system efficiency (LHV),fraction,0.58,0.63,0.68,1840.469,1625.209,215.261
+wacc,"Required return (real, before tax)",fraction,0.06,0.08,0.1,1641.485,1814.126,172.64
+ely_capex_usd,"Electrolyser, installed, incl. EPC and contingency",USD/kW,1900.0,2200.0,2500.0,1661.385,1787.209,125.824
+tariff,Grid and system tariffs,EUR/MWh,5.0,11.8,16.0,1648.297,1771.238,122.942
+synth_factor,Synthesis plant cost relative to the base estimate,ratio,0.72,1.0,1.28,1686.094,1762.5,76.405
+co2_eur,Biogenic CO2 delivered,EUR/t,30.0,50.0,80.0,1694.478,1769.026,74.548
+fx,US dollars per euro,USD/EUR,1.05,1.106,1.18,1756.179,1686.808,69.371
+store_eur_kg,"Hydrogen storage in steel tanks, incl. compressor",EUR/kg,566.0,2270.0,2700.0,1671.304,1737.669,66.365
+ely_om,Electrolyser fixed O&M,fraction of capex per year,0.02,0.03,0.04,1691.646,1756.948,65.303
+o2_eur,Oxygen sold,EUR/t,0.0,0.0,40.0,1724.297,1659.253,65.044
+life,Plant life,years,20.0,25.0,30.0,1761.498,1696.811,64.687
+stack_eur,Replacement stack,EUR/kW,250.0,323.0,563.0,1713.154,1760.932,47.778
+insurance,Insurance and administration,fraction of capex per year,0.005,0.01,0.015,1700.645,1747.949,47.303
+stack_life,Stack life,operating hours,40000.0,50000.0,80000.0,1733.171,1693.077,40.094
+eta,Catalyst activity (effectiveness factor),fraction,0.45,0.7,0.95,1746.683,1712.005,34.678
+owners,Owner's costs (development and commissioning),fraction of plant cost,0.03,0.05,0.1,1715.126,1747.223,32.097
+syn_om,Synthesis plant maintenance,fraction of capex per year,0.02,0.03,0.04,1709.645,1738.949,29.304
+staff,Operating staff,people,15.0,20.0,25.0,1712.275,1736.319,24.044
+location,Location factor Denmark vs US Gulf Coast,ratio,1.05,1.15,1.25,1712.433,1736.161,23.728
+wage,Loaded cost per person incl. supervision,EUR/yr,80000.0,100000.0,120000.0,1714.679,1733.915,19.235
+water_eur,Process and cooling water,EUR/m3,1.5,2.5,4.0,1719.058,1732.155,13.097
+cepci,Chemical Engineering Plant Cost Index,index,860.0,887.0,915.0,1720.144,1728.604,8.46
+cat_eur_kg,Cu/ZnO/Al2O3 catalyst,EUR/kg,20.0,95.0,120.0,1718.064,1726.375,8.311
+T_sep_C,Separator temperature,C,30.0,40.0,48.0,1721.941,1727.554,5.613
+cat_life,Catalyst life,years,3.0,4.0,5.0,1726.17,1723.173,2.997
+k1_scale,Equilibrium constant of methanol synthesis vs Graaf (1986),ratio,1.0,1.0,1.17,1724.297,1723.221,1.076

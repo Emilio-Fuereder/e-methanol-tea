@@ -1,0 +1,35 @@
+tag,unit,section,number,size_each,size_unit,sizing_basis,pressure_factor,in_correlation_range,purchased_kEUR,turton_bare_module_kEUR,towler_installed_kEUR
+K-101,"CO2 compressor, 4 stages",Compression,1,753.4,kW,"shaft power, CoolProp stage by stage; stainless (wet CO2 is acidic)",1.0,True,524.31,3041.0,4196.02
+K-102,"H2 compressor, reciprocating",Compression,1,552.5,kW,"shaft power, 30 to 78 bar",1.0,True,411.24,1398.22,3143.97
+K-103,Recycle circulator,Compression,1,125.0,kW,"shaft power, 2.5 bar loop pressure drop",1.0,False,161.64,436.44,1999.1
+M-101,CO2 compressor motor,Compression,1,753.4,kW,driven machine shaft power,1.0,True,263.63,395.45,613.05
+M-102,H2 compressor motor,Compression,1,552.5,kW,driven machine shaft power,1.0,True,232.25,348.37,507.93
+M-103,Circulator motor,Compression,1,125.0,kW,driven machine shaft power,1.0,True,102.74,154.1,204.69
+R-101,"Methanol reactor, boiling-water cooled",Synthesis,1,1028.1,m2,"1087 tubes, outer area; alloy tubes (hydrogen attack limit of carbon steel is close at 248 C)",1.31,False,181.8,1012.08,2429.61
+V-101,Steam drum,Synthesis,1,5.0,m3,about 10 min of water hold-up at 36 bar,5.11,True,17.01,157.51,320.11
+E-101,Feed-effluent exchanger,Synthesis,2,561.9,m2,"8.0 MW, U 300, smallest approach 18 K",1.31,True,456.83,2543.19,2634.1
+E-102,Column feed preheater,Distillation,1,18.0,m2,"0.32 MW from the reactor effluent, U 500",1.07,True,35.61,172.77,230.98
+E-103,Effluent cooler and condenser,Synthesis,1,214.9,m2,"3.7 MW to cooling water, U 500",1.07,True,110.76,537.37,481.26
+V-102,High-pressure separator,Synthesis,1,4.0,m3,"D 1.15 m x 3.9 m, Souders-Brown check, 10 min liquid hold-up; stainless clad",9.04,True,14.85,458.45,579.23
+V-103,Let-down flash drum,Distillation,1,2.8,m3,"D 0.91 m x 4.4 m, Souders-Brown check, 10 min liquid hold-up; stainless clad",1.0,True,12.27,66.44,139.76
+T-101,Methanol column shell,Distillation,1,69.4,m3,D 1.41 m x 44 m; 80% of flooding (Fair),1.0,True,113.17,460.6,581.14
+T-101i,"Sieve trays, stainless",Distillation,88,1.6,m2 each,"88 trays: 41 theoretical stages, O'Connell efficiency 47%",1.0,True,255.08,459.15,539.2
+E-104,Column condenser,Distillation,1,98.7,m2,"3.1 MW to cooling water, U 800",1.0,True,54.51,179.32,229.05
+E-105,"Column reboiler, kettle",Distillation,1,68.7,m2,"3.1 MW, steam let down to 150 C, U 1000",1.0,True,157.07,516.77,260.36
+V-104,Reflux drum,Distillation,1,4.5,m3,"10 min reflux and product, half full",1.0,True,16.07,48.37,117.62
+E-106,H2 aftercooler,Compression,1,67.7,m2,"0.55 MW, U 150",1.07,True,57.27,195.27,202.14
+E-107,CO2 stage 1 cooler,Compression,1,26.5,m2,"0.17 MW, U 150",1.03,True,39.62,187.43,199.05
+E-108,CO2 stage 2 cooler,Compression,1,29.5,m2,"0.21 MW, U 150",1.03,True,41.02,194.05,201.52
+E-109,CO2 stage 3 cooler,Compression,1,32.1,m2,"0.23 MW, U 150",1.03,True,42.22,199.72,203.71
+E-110,CO2 stage 4 cooler,Compression,1,50.2,m2,"0.36 MW, U 150",1.07,True,50.11,243.1,219.67
+E-111,Methanol product cooler,Distillation,1,11.8,m2,"0.14 MW, U 500",1.0,True,32.61,107.27,160.88
+E-112,Waste-water cooler,Distillation,1,13.2,m2,"0.24 MW, U 500",1.0,True,33.27,109.46,161.7
+B-101,"Fuel-gas boiler (purge, flash gas, vent)",Utilities,1,2107.4,kW,85% efficiency on all fuel gas; also start-up steam,1.0,True,795.57,1670.69,886.82
+CT-101,Cooling tower,Utilities,1,206.4,L/s,"8.6 MW rejected, 10 K range (electrolyser cooling is inside its own cost)",1.0,True,608.66,1521.65,1947.72
+P-101,Column feed pumps,Distillation,2,2.0,kW,"9.4 m3/h against 5 bar; one running, one spare",1.0,True,12.21,48.63,94.93
+P-102,Reflux and product pumps,Distillation,2,4.0,kW,"13.4 m3/h against 7 bar; one running, one spare",1.0,True,13.95,55.54,97.28
+P-103,Waste-water pumps,Distillation,2,1.0,kW,"3.1 m3/h against 3 bar; one running, one spare",1.0,True,11.38,45.34,90.97
+P-104,Boiler feed-water pumps,Utilities,2,12.3,kW,"7.2 m3/h against 40 bar; one running, one spare",1.68,True,19.84,107.33,93.57
+P-105,Cooling-water pumps,Utilities,2,111.1,kW,"743.0 m3/h against 3.5 bar; one running, one spare",1.0,True,64.52,256.95,410.6
+TK-101,Methanol product tanks,Storage,2,1132.9,m3,14 days of output in two tanks,1.0,True,449.24,494.17,2498.97
+TK-102,Crude and off-spec tank,Storage,1,323.7,m3,2 days of output,1.0,True,134.94,148.44,538.61

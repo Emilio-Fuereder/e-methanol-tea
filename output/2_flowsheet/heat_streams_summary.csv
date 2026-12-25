@@ -1,0 +1,14 @@
+type,stream,GJ_per_t
+cold,Column feed preheat,0.217
+cold,Column reboiler,2.132
+cold,Reactor feed (40 to 225 C),5.464
+hot,CO2 compressor stage 1 cooler,0.113
+hot,CO2 compressor stage 2 cooler,0.143
+hot,CO2 compressor stage 3 cooler,0.156
+hot,CO2 compressor stage 4 cooler,0.246
+hot,Column condenser,2.093
+hot,H2 compressor aftercooler,0.374
+hot,Methanol product cooler,0.094
+hot,Reactor (boiling water at 245 C),1.261
+hot,Reactor effluent (to 40 C),8.217
+hot,Waste-water cooler,0.162

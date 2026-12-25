@@ -1,0 +1,250 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{report}
+\usepackage{float}
+\hypersetup{pdftitle={What Does e-Methanol Cost?},pdfauthor={Emilio Füreder}}
+\graphicspath{{figures/}{../output/figures/}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries What Does e-Methanol Cost?\par}\vspace{4pt}
+{\large A plant modelled from reaction kinetics to cash flow, under EU rules\par}\vspace{8pt}
+Emilio Füreder\\[1pt]{\small BSc Chemistry, ETH Zürich \quad$\cdot$\quad December 2026}
+\end{center}
+
+\begin{abstract}\noindent
+Methanol made from captured \ce{CO2} and electrolytic hydrogen is a leading candidate fuel for shipping, but published cost estimates differ by a factor of three. This paper derives the cost for a plant the size of Kassø in Denmark, 42,000 tonnes a year, from the chemistry up. A kinetic reactor model with real-gas thermodynamics gives the use of feedstock and power. Every unit is then sized and priced, and a linear programme over 8,760 real hours finds the cheapest plant that meets the EU rules for renewable fuels. A tonne costs €1,724, about twice the posted price of fossil methanol; 80\% of Monte Carlo draws fall between €1,539 and €1,892. Half of the cost is electricity and its delivery, and the power price alone explains 66\% of the uncertainty. Matching renewable power hour by hour, which current law requires from 2030, costs €126 a tonne more than matching it by the month. On 22 December 2026 the European Commission proposed to delay that rule to 2035, which would be worth at most €47 a tonne over the life of a plant that starts in 2030. Shipping could pay for the fuel until the end of 2033, while EU rules count it twice. After that, what a shipowner could pay falls below its cost.
+\end{abstract}
+
+\section{Introduction}
+Kassø, in western Denmark, opened in May 2025 as the first commercial e-methanol plant \cite{kasso}. It turns power, water and \ce{CO2} from biogas into a liquid that ships can burn and chemical plants can use. Whether more such plants are built depends on cost, and the International Energy Agency's range for Europe in 2030 runs from about €850 to €2,620 a tonne \cite{iea}. A range that wide says little about what sets the cost. I ask three questions:
+\begin{enumerate}
+\item What does a tonne cost at a plant of Kassø's size with late-2026 prices?
+\item Which design choices and market inputs move that cost?
+\item Does the product count as renewable under EU law, and what does that law cost?
+\end{enumerate}
+Two features set the study apart from a spreadsheet estimate. Feedstock use is \emph{calculated} from measured kinetics and phase equilibrium, not assumed. And the power supply is \emph{optimised} against six years of hourly prices, wind and sunshine in DK1, the price zone where Kassø stands.
+
+\section{The plant}
+\begin{figure}[h]\centering
+\includegraphics[width=0.97\textwidth]{fig1_flowsheet.png}
+\caption{The plant. Quantities are per tonne of methanol.}\label{fig:flow}
+\end{figure}
+
+\subsection{Chemistry}
+Two reactions run side by side on a copper--zinc oxide--alumina catalyst:
+\begin{align}
+\ce{CO2 + 3H2 &<=> CH3OH + H2O} & \Delta H^\circ_{298} &= -49.1~\text{kJ/mol}\label{eq:meoh}\\
+\ce{CO2 + H2 &<=> CO + H2O} & \Delta H^\circ_{298} &= +41.1~\text{kJ/mol}
+\end{align}
+Reaction \eqref{eq:meoh} turns four molecules into two and releases heat, so high pressure and low temperature favour methanol. The catalyst, however, needs more than about 220~°C to work at a useful rate. The compromise is 78~bar with boiling water at 245~°C as coolant.
+
+Even at equilibrium, only 27.1\% of the \ce{CO2} becomes methanol in one pass at 250~°C (Figure~\ref{fig:eq}). An ideal gas would reach 23.7\%. The difference comes from attraction between molecules, which is strongest for methanol and water and lowers their fugacity. The model uses the Peng--Robinson equation of state \cite{pr} with the equilibrium constants of Graaf et al.\ \cite{graaf}.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.72\textwidth]{fig2_equilibrium.png}
+\caption{The most \ce{CO2} that can become methanol in one pass, for \ce{H2}:\ce{CO2} = 3.}\label{fig:eq}
+\end{figure}
+
+\subsection{Reactor and recycle}
+The reactor holds 1,087 tubes, 7~m long and 38~mm wide, packed with 9.8~t of catalyst and cooled by boiling water. For each tube the model integrates the balances of material, energy and pressure along its length, with the rate laws of Vanden Bussche and Froment \cite{vbf}. The gas peaks at 248~°C, 3~K above the coolant (Figure~\ref{fig:reactor}).
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.86\textwidth]{fig3_reactor.png}
+\caption{Inside one reactor tube.}\label{fig:reactor}
+\end{figure}
+
+One pass converts 19.8\% of the \ce{CO2}. Methanol and water are condensed at 40~°C and the rest returns to the reactor, 5.8 times the fresh feed. One per cent of that gas is purged, because anything that does not react would otherwise build up. The crude product is distilled in 42 theoretical stages to 0.05~wt\% water, half the limit of the IMPCA product specification.
+
+\subsection{Balance and checks}
+A tonne of methanol needs 1.476~t of \ce{CO2}, 202.9~kg of hydrogen and 11.07~MWh of electricity, of which 10.7~MWh drives the electrolyser. Of the carbon fed, 93.0\% ends up in the product. The heat of reaction and the purge gas supply all the heat the column needs (Figure~\ref{fig:heat}).
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.86\textwidth]{fig4_heat_and_column.png}
+\caption{Left: heat available in the plant (orange) against heat needed (blue). Right: the distillation column, stage by stage, with the vapour--liquid equilibrium in blue.}\label{fig:heat}
+\end{figure}
+
+Four checks support the model (Table~\ref{tab:checks} in the Appendix). Carbon, hydrogen and oxygen balance to better than one part in $10^{10}$. The equilibrium agrees with the independent program Cantera \cite{cantera} to eleven decimal places, and the methanol--water boiling data with 25 measurements \cite{dechema} to 0.005 in vapour fraction. Feedstock use lies within 0.5\% of a published flowsheet \cite{vandal}. That flowsheet uses the same pressure and purge, so the agreement tests the calculation and not the design. At 63\% efficiency and 8,000 hours a year the model needs a 56~MW electrolyser. Kassø has 52.5~MW; the two agree if it runs about 8,600 hours.
+
+\section{What it costs to build}
+Each of 34 equipment items is sized from the balance and priced with two textbook methods, Turton's bare-module factors \cite{turton} and Towler and Sinnott's installation factors \cite{towler}. They give €28 and €50 million for the synthesis plant. I use the mean, €39 million. The Danish Energy Agency's catalogue gives €49 million \cite{dea}, so the truth is more likely above the mean than below it.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.94\textwidth]{fig5_capital_cost.png}
+\caption{Capital cost of the reference plant (56~MW, 8,000 hours a year).}\label{fig:capex}
+\end{figure}
+
+The electrolyser costs \$2,200/kW installed \cite{iea} and makes up 70\% of a total of €159 million. Press reports put Kassø at about €150 million \cite{rnz}. What that figure includes is not published, so this confirms only the order of magnitude.
+
+\section{Where the power comes from}
+\subsection{The rules}
+To count as a \emph{renewable fuel of non-biological origin}, methanol must be made with renewable power. A plant on the grid can claim this if its contracts with wind and solar farms cover its use \cite{r1184}. The question is over what period.
+\begin{itemize}
+\item Until the end of 2029, month by month.
+\item From 2030, hour by hour. This is the law in force and my base case.
+\item Hours with a power price up to €20/MWh, or below 0.36 times the carbon price (€30 today), are always exempt.
+\item No matching is needed in a price zone with more than 90\% renewable power. DK1 reached 88\% in 2026 up to 10~December on my estimate (Figure~\ref{fig:grid}).
+\end{itemize}
+On 22~December 2026 the Commission published a draft that would move hourly matching to 2035 \cite{draft}. Feedback is open until 1~February 2027 and adoption is expected in 2027. It is not yet law.
+
+\subsection{The cheapest plant for each rule}
+A linear programme chooses five sizes (solar contract, wind contract, electrolyser, hydrogen store, synthesis plant) together with the operation of the plant in every hour of a year, at the lowest cost for 42,000~t. Hourly prices keep their real shape and are scaled to an average of €75/MWh, a market assessment for 2027--2036 \cite{kyos}. Contracts are priced at what the wind or solar farm would earn on the market.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.80\textwidth]{fig7_electricity_rules.png}
+\caption{Cost of a tonne under each electricity rule, 2025 weather and price pattern.}\label{fig:rules}
+\end{figure}
+
+Hourly matching costs €126 a tonne more than monthly matching, and €86 of that pays for the last 5\% of output (Figure~\ref{fig:rules}). Calm, dark hours decide it. To cover them the plant contracts 2.2 times the power it uses, sells or switches off the surplus, and buys a 9~t hydrogen store (Figure~\ref{fig:dispatch}). With the patterns of 2021 to 2026 in turn, hourly matching costs €101 to €170 a tonne more than unmatched spot power.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.90\textwidth]{fig8_dispatch.png}
+\caption{Two weeks in March 2025. The electrolyser follows wind and sun; the store keeps the methanol loop above its minimum load of 20\%.}\label{fig:dispatch}
+\end{figure}
+
+The proposed delay is worth less than it may seem. For a plant that starts in 2030, monthly matching would last five years longer, out of 25. Weighted by the time value of money, that is at most €47 a tonne over its life. It is an upper bound, because the plant must still be built for the hourly rule that follows. The delay helps early projects; it does not change the economics.
+
+\section{What a tonne costs}
+\subsection{Base case}
+\begin{equation}
+\text{cost per tonne} = \frac{\text{CRF}\left(C_0 + \sum_s \dfrac{C_{\text{stack}}}{(1+i)^{t_s}}\right) + C_{\text{op}} + iW}{Q},\qquad \text{CRF}=\frac{i(1+i)^n}{(1+i)^n-1}
+\end{equation}
+Here $C_0$ is capital at start-up, $C_{\text{stack}}$ a set of replacement stacks (years 8, 16 and 23), $C_{\text{op}}$ yearly operating cost, $W$ working capital, $Q$ yearly output, $i=8\%$ the real return before tax and $n=25$ years. This is the price at which the project just earns its required return. A year-by-year cash flow and an Excel model give the same number.
+
+The result is €1,724 a tonne for a 68~MW electrolyser running 6,600 full-load hours, with €208 million of capital and €50 million a year of running cost. Electricity and its delivery are 50\% of it (Figure~\ref{fig:parts}). Hydrogen costs €6.6/kg inside the plant and makes up 78\% of the total.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.78\textwidth]{fig6_cost_breakdown.png}
+\caption{What a tonne pays for.}\label{fig:parts}
+\end{figure}
+
+\subsection{What moves it}
+\begin{figure}[h]\centering
+\includegraphics[width=0.84\textwidth]{fig9_sensitivity.png}
+\caption{Effect of moving one input across its range. Labels show the low and high values.}\label{fig:tornado}
+\end{figure}
+The power price dominates (Figure~\ref{fig:tornado}): each €1/MWh moves the cost by €9.7 a tonne. Inside the plant, two findings run against intuition.
+
+A better catalyst barely matters. More than doubling its activity saves €46 a tonne. The loop recycles gas until most of the carbon is used, so a weak catalyst costs more recycling but only 1--2\% more hydrogen.
+
+The purge matters more. Purging 0.25\% instead of 1\% saves €57 a tonne, because every purged molecule took expensive hydrogen with it. The limit is purity: my feeds are pure, while real ones bring nitrogen and methane that must leave somewhere.
+
+\subsection{How sure is the number?}
+All 27 inputs are drawn 20,000 times from ranges with cited sources or stated assumptions (Table~\ref{tab:inputs} and \file{data/manual/inputs.csv}), together with one of six weather years. The middle 80\% of results lie between €1,539 and €1,892 (Figure~\ref{fig:mc}). The power price explains 66\% of the variance and electrolyser efficiency 11\%. Inputs are drawn independently and their ranges are judgements, so this is a range of estimates and not a forecast.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.86\textwidth]{fig10_monte_carlo.png}
+\caption{Distribution of cost over 20,000 draws, against what buyers pay or could pay.}\label{fig:mc}
+\end{figure}
+
+\section{Is it a renewable fuel?}
+With matched power, clearly. The fuel causes 3.7~g \ce{CO2}e/MJ under the EU method \cite{r1185}, against a limit of 28.2, which is 70\% below the fossil reference of 94. The same plant on average DK1 grid power would cause 31.1 and narrowly fail. The difference is small enough that the official grid figure would decide, not my estimate.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.88\textwidth]{fig11_grid.png}
+\caption{Western Denmark (DK1), own estimates from Energinet data; 2026 to 10 December.}\label{fig:grid}
+\end{figure}
+
+Counting the wind and solar farms as well, which the EU method leaves out, a tonne causes 0.31~t \ce{CO2}e from cradle to grave, against 1.87~t for the fossil reference.
+
+\section{Who could pay for it?}
+Figure~\ref{fig:mc} also shows what buyers pay or could pay (Table~\ref{tab:market} in the Appendix). Chemical buyers cannot carry the cost. Fossil methanol has a posted price of €875 a tonne in Europe \cite{methanex}, and Methanex received €461 on average in the third quarter of 2026. No Monte Carlo draw reaches the posted fossil price, even though a war in the Gulf has made 2026 prices unusually high. Closing the gap with a carbon price would take about €550 per tonne of \ce{CO2}.
+
+Shipping can, for now. Ships in EU trade that miss their emissions target pay €2,400 per tonne of fuel-oil equivalent \cite{fueleu}. Until the end of 2033, renewable fuels of non-biological origin count twice. A tonne of e-methanol then avoids €2,283 of penalties, €128 of carbon allowances and €243 of fuel oil, so a shipowner could pay up to €2,654. From 2034 the first item halves and the ceiling drops to €1,489. These are ceilings, since a shipowner can also comply with cheaper biofuels or by pooling ships. A 25-year plant that opens in 2030 gets four years of double counting.
+
+The plant can become cheaper. An electrolyser at the IEA's 2030 cost, 68\% efficiency, power at €55/MWh, a 6\% return and oxygen sales together bring the cost to €1,216 (Figure~\ref{fig:down}). That is below the 2034 shipping ceiling and still above the fossil price.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.82\textwidth]{fig12_cost_down.png}
+\caption{Five steps to a cheaper plant, each added to the ones before.}\label{fig:down}
+\end{figure}
+
+Expensive gas does not help by itself. Fossil methanol is made from gas, so one might expect dear gas to close the gap. But gas also sets the power price: from 2021 to 2026 each €1 on Dutch gas went with €1.55 on DK1 power (monthly, $R^2=0.90$; an association, not proof of cause). A plant on spot power gets €14 dearer for every €1 on gas, fossil methanol only €11. Only a plant with a \emph{fixed} power price gains, and it breaks even at about €150/MWh of gas (Figure~\ref{fig:gas}).
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.90\textwidth]{fig13_gas_link.png}
+\caption{Left: monthly gas and power prices, 2021--2026. Right: production cost at each gas price.}\label{fig:gas}
+\end{figure}
+
+\section{Limitations}
+\begin{itemize}
+\item The two methods for the synthesis plant differ by a factor of 1.8, or €$\pm$38 a tonne. This is an early-stage estimate, not a quotation.
+\item The optimiser knows the weather in advance. Real operation costs more. Start-ups and wear from changing load are not modelled.
+\item Electrolysers use more power as they age. If the average over their life were 3\% above the base case, a tonne would cost €40 more.
+\item Surplus power is sold at the market price less €5/MWh. If contracts cost 10\% more, the hourly case rises by €100.
+\item The kinetics were measured on \ce{CO}/\ce{CO2}/\ce{H2} mixtures and are used here for a feed of pure \ce{CO2} and \ce{H2}. The effect on cost is small, as the catalyst result shows.
+\item Official values may differ for the emissions and the renewable share of DK1.
+\end{itemize}
+
+\section{Conclusion}
+e-Methanol from a plant like Kassø costs about €1,700 a tonne, and that is mostly the cost of turning electricity into hydrogen. Chemistry fixes how much hydrogen is needed, the power market sets its price, and EU law adds up to €126. Better catalysts and new rules on timing move the number by tens of euros; cheaper power and electrolysers move it by hundreds. For an investor the date to watch is not when hourly matching starts but the end of 2033, when shipping stops counting the fuel twice.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{cantera} Goodwin, D.~G. et al. \emph{Cantera}: an object-oriented software toolkit for chemical kinetics, thermodynamics, and transport processes. Version 3. \href{https://www.cantera.org}{cantera.org}.
+\bibitem{dea} Danish Energy Agency, technology catalogue, via PyPSA technology-data (2025).
+\bibitem{draft} European Commission (22 December 2026). \href{https://energy.ec.europa.eu/news/hydrogen-delegated-regulations-commission-launches-call-feedback-revised-rules-2026-12-22_en}{Hydrogen delegated regulations: Commission launches call for feedback on revised rules}.
+\bibitem{dechema} Gmehling, J. \& Onken, U. (1977). \emph{Vapor--Liquid Equilibrium Data Collection}. DECHEMA Chemistry Data Series I/1, p.~60.
+\bibitem{fueleu} Regulation (EU) 2023/1805 (FuelEU Maritime), Annex IV.
+\bibitem{graaf} Graaf, G.~H., Sijtsema, P.~J.~J.~M., Stamhuis, E.~J. \& Joosten, G.~E.~H. (1986). Chemical equilibria in methanol synthesis. \emph{Chemical Engineering Science} 41(11), 2883--2890.
+\bibitem{iea} IEA (2026). \emph{Global Hydrogen Review 2026}, pp.~97--99, 111 and 115, converted at 1.106 USD/EUR; electrolyser efficiency from the 2025 Assumptions Annex.
+\bibitem{kasso} European Energy (2025). \href{https://europeanenergy.com/kasso/}{The Kassø e-methanol facility}.
+\bibitem{kyos} KYOS (March 2026). \emph{PPA Insights}: DK1 baseload 2027--2036.
+\bibitem{methanex} Methanex (2026). European posted contract price, fourth quarter; third-quarter results.
+\bibitem{pr} Peng, D.-Y. \& Robinson, D.~B. (1976). A new two-constant equation of state. \emph{Industrial \& Engineering Chemistry Fundamentals} 15(1), 59--64.
+\bibitem{r1184} Delegated Regulation (EU) 2023/1184, Articles 4 and 6.
+\bibitem{r1185} Delegated Regulation (EU) 2023/1185, Annex.
+\bibitem{rnz} RNZ/Reuters (13 May 2025). \href{https://www.rnz.co.nz/news/top/560890/world-s-first-commercial-scale-e-methanol-plant-opens-in-denmark}{World's first commercial-scale e-methanol plant opens in Denmark}.
+\bibitem{towler} Towler, G. \& Sinnott, R. \emph{Chemical Engineering Design}, 2nd ed.
+\bibitem{turton} Turton, R. et al. \emph{Analysis, Synthesis and Design of Chemical Processes}, 5th ed., Appendix A.
+\bibitem{vandal} Van-Dal, É.~S. \& Bouallou, C. (2012). \href{https://www.aidic.it/cet/12/29/078.pdf}{\ce{CO2} abatement through a methanol production process}. \emph{Chemical Engineering Transactions} 29.
+\bibitem{vbf} Vanden Bussche, K.~M. \& Froment, G.~F. (1996). A steady-state kinetic model for methanol synthesis and the water gas shift reaction on a commercial Cu/ZnO/\ce{Al2O3} catalyst. \emph{Journal of Catalysis} 161(1), 1--10.
+\end{thebibliography}
+
+\normalsize
+\section*{Appendix: tables and main inputs}
+\small
+\setcounter{table}{0}\renewcommand{\thetable}{A\arabic{table}}
+\begin{table}[H]\centering\small
+\caption{Checks on the plant model.}\label{tab:checks}
+\begin{tabularx}{\textwidth}{Lccc}\toprule
+Check & Model & Reference & Difference\\\midrule
+\ce{CO2} per tonne, published flowsheet \cite{vandal} & 1.476 t & 1.48 t & $-0.2\%$\\
+Hydrogen per tonne, same source & 202.9 kg & 204 kg & $-0.5\%$\\
+Equilibrium against Cantera \cite{cantera} & \multicolumn{2}{c}{four states} & $2\times10^{-12}$ in mole fraction\\
+Methanol--water boiling data, 1 atm \cite{dechema} & \multicolumn{2}{c}{25 points} & 0.005 in vapour fraction\\
+Carbon, hydrogen and oxygen balances & \multicolumn{2}{c}{in = out} & below $10^{-10}$\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{The cost against what buyers pay or could pay, € per tonne.}\label{tab:market}
+\begin{tabular}{lr}\toprule
+This plant, hourly matching & 1,724\\
+Fossil methanol, posted price, Europe, Q4 2026 \cite{methanex} & 875\\
+Fossil methanol, average price Methanex received, Q3 2026 & 461\\
+Most a shipowner could pay, until the end of 2033 & 2,654\\
+Most a shipowner could pay, from 2034 & 1,489\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Main inputs.}\label{tab:inputs}
+\begin{tabularx}{\textwidth}{@{}Lcccl@{}}\toprule
+Input & Low & Base & High & Source\\\midrule
+Average DK1 power price (€/MWh) & 55 & 75 & 110 & KYOS 2026\\
+Electrolyser, installed (\$/kW) & 1,900 & 2,200 & 2,500 & IEA 2026\\
+Electrolyser efficiency (lower heating value) & 58\% & 63\% & 68\% & IEA 2025\\
+Stack life (hours) & 40,000 & 50,000 & 80,000 & IEA 2025\\
+Grid and system tariffs (€/MWh) & 5 & 11.8 & 16 & Energinet 2027\\
+\ce{CO2} delivered (€/t) & 30 & 50 & 80 & European Biogas Association\\
+Hydrogen store (€/kg) & 566 & 2,270 & 2,700 & Danish Energy Agency\\
+Required return, real, before tax & 6\% & 8\% & 10\% & Assumption\\
+Plant life (years) & 20 & 25 & 30 & IEA 2025\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\medskip
+All 27 inputs with ranges and sources are in \file{data/manual/inputs.csv}. Hourly data: Energinet, Energi Data Service.
+
+To reproduce the study, run \file{python run\_all.py}. It regenerates every number, table and figure and the Excel model. The code was written with an AI coding assistant; each block is checked against an independent code, measured data or a hand calculation.
+\end{document}

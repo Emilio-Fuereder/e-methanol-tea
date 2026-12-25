@@ -1,0 +1,26 @@
+% Page style of the paper
+\ProvidesPackage{report}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{lmodern,microtype,amsmath,amssymb,textcomp,eurosym}
+\RequirePackage[version=4]{mhchem}
+\RequirePackage{graphicx,booktabs,tabularx,array,xcolor,enumitem,titlesec,caption,multicol}
+\RequirePackage[most]{tcolorbox}
+\definecolor{accent}{HTML}{1F4E8C}
+\RequirePackage[colorlinks,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\DeclareUnicodeCharacter{20AC}{\euro}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.35em}
+\titlespacing*{\subsection}{0pt}{0.8em}{0.2em}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt,leftmargin=1.4em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newtcolorbox{keybox}[1][]{colback=accent!5,colframe=accent!60,boxrule=0.5pt,arc=1.5pt,left=7pt,right=7pt,top=5pt,bottom=5pt,#1}
+\newcommand{\MMBtu}{\,MMBtu}
+\newcommand{\file}[1]{\texttt{\small #1}}

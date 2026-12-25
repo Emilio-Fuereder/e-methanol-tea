@@ -1,0 +1,90 @@
+{
+  "base": {
+    "case": "Base case",
+    "tubes": 1087.0,
+    "catalyst_t": 9.839287572340718,
+    "GHSV_per_h": 12402.308661932062,
+    "recycle_ratio": 5.778963207089056,
+    "per_pass_co2_conversion": 0.19762948879052358,
+    "T_max_C": 247.95007962682917,
+    "dP_bar": 1.5301588937295207,
+    "carbon_efficiency": 0.930299703248255,
+    "co2_t_per_t": 1.476406109021415,
+    "h2_kg_per_t": 202.8828466845174,
+    "electricity_MWh_per_t": 11.020365578427226,
+    "compression_MWh_per_t": 0.2868968800225211,
+    "reboiler_GJ_per_t": 2.131703568820946,
+    "reactor_steam_GJ_per_t": 1.2609156118031704
+  },
+  "electricity_MWh_per_t": {
+    "electrolysis": 10.733468698404705,
+    "co2_compression": 0.15104980954074448,
+    "h2_compression": 0.11077528232609272,
+    "recycle_circulator": 0.02507178815568269,
+    "total": 11.020365578427226
+  },
+  "heat_GJ_per_t": {
+    "reactor_steam": 1.2609156118031704,
+    "reactor_steam_ideal_gas_ode": 1.1913190062085544,
+    "feed_effluent_exchanger": 5.464159207183723,
+    "trim_cooler": 2.750640666493709,
+    "reboiler": 2.131703568820946,
+    "condenser": 2.0928098240715562,
+    "co2_intercoolers": 0.6578916038402236,
+    "h2_aftercooler": 0.3739188441929285,
+    "fuel_gas_lhv": 1.7000622128965779
+  },
+  "carbon_losses_pct": {
+    "purge": 4.752596487507916,
+    "let_down_gas": 1.562920423026595,
+    "column_vent": 0.6492175410041257
+  },
+  "column": {
+    "D": 0.1508426435978603,
+    "B": 0.1525657128124245,
+    "R_min": 0.7692979989384652,
+    "R": 0.9231575987261582,
+    "stages_incl_reboiler": 42.0,
+    "feed_stage": 34.0,
+    "T_top_C": 68.85585876117801,
+    "T_bottom_C": 104.7730233630424,
+    "T_feed_bubble_C": 77.48175952629481,
+    "Q_cond_kJ": 10106.141642959621,
+    "Q_reb_kJ": 10293.958848776121
+  },
+  "reactor": {
+    "T_in_C": 225.0,
+    "T_out_C": 246.46276860293756,
+    "T_max_C": 247.95007962682917,
+    "dP_bar": 1.5301588937295207,
+    "tubes": 1087.1855911528683,
+    "catalyst_t": 9.839287572340718,
+    "GHSV_per_h": 12402.308661932062,
+    "STY": 0.5335752168437793,
+    "energy_closure_pct": 5.841978952061822
+  },
+  "water": {
+    "to_electrolysis_t_per_t": 1.8130996340152454,
+    "made_in_reactor_t_per_t": 0.5696386962602992,
+    "o2_t_per_t": 1.6102167873307278
+  },
+  "recycle_mol_pct": {
+    "CO2": 16.316,
+    "H2": 79.561,
+    "CH3OH": 0.423,
+    "H2O": 0.084,
+    "CO": 3.616
+  },
+  "pinch": {
+    "dTmin_K": 10,
+    "Q_hot_min_GJ_per_t": 0.0,
+    "Q_cold_min_GJ_per_t": 5.045102477626268,
+    "pinch_T_shifted_C": 241.46276860293756,
+    "fuel_gas_lhv_GJ_per_t": 1.7000622128965779,
+    "fuel_gas_covers_hot_utility": true,
+    "Q_hot_min_GJ_per_t_dT20": 0.49996229060709424,
+    "pinch_T_shifted_C_dT20": 114.7730233630424,
+    "threshold_problem_at_10K": true,
+    "threshold_dTmin_K": 13.732977157333726
+  }
+}

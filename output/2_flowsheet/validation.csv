@@ -1,0 +1,6 @@
+quantity,model,published,source
+CO2 fed per t methanol (t),1.476406109021415,1.48,Van-Dal & Bouallou (2012): 88.0 t/h CO2 for 59.3 t/h methanol
+H2 fed per t methanol (kg),202.8828466845174,204.0,Van-Dal & Bouallou (2012): 12.1 t/h H2 for 59.3 t/h methanol
+Electrolyser capacity for 42 kt/yr (MW),56.3507106666247,52.5,"European Energy (2025), Kasso: 52.5 MW for 42,000 t"
+"Methanol-water VLE at 1 atm, mean |y error| (25 points)",0.0046,0.0,"Gmehling & Onken (1977), DECHEMA Chemistry Data Series I/1 p. 60 (emethanol/checks.py)"
+"Pinch algorithm, textbook 4-stream case: QHmin, QCmin (kW)","20, 60","20, 60","Linnhoff et al. (1982); Kemp (2007), Pinch Analysis and Process Integration, 2nd ed."

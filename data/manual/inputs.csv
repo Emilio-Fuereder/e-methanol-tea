@@ -1,0 +1,28 @@
+key,group,label,unit,low,base,high,source
+fx,Market,US dollars per euro,USD/EUR,1.05,1.106,1.18,"ECB reference rate, November 2026 average"
+cepci,Capital,Chemical Engineering Plant Cost Index,index,860,887,915,"Derived: 797 for 2024 (index 797.9 in 2023, slightly lower in 2024), +1.6% for 2025, +9.5% year on year in October 2026 (Chemical Engineering, chemengonline.com). The index itself is behind a subscription"
+location,Capital,Location factor Denmark vs US Gulf Coast,ratio,1.05,1.15,1.25,"ASSUMPTION: between Germany 1.11 and the Netherlands 1.19 (Towler & Sinnott, Table 7.8)"
+synth_factor,Capital,Synthesis plant cost relative to the base estimate,ratio,0.72,1.00,1.28,"Low = Turton bare-module estimate, high = Towler & Sinnott estimate, which the Danish Energy Agency figure matches; see output/3_capital_cost/capex_summary.json"
+ely_capex_usd,Capital,"Electrolyser, installed, incl. EPC and contingency",USD/kW,1900,2200,2500,"IEA Global Hydrogen Review 2026, pp. 97-98 (range outside China) and p. 111 (2,200 used for 2025)"
+owners,Capital,Owner's costs (development and commissioning),fraction of plant cost,0.03,0.05,0.10,ASSUMPTION
+stack_eur,Capital,Replacement stack,EUR/kW,250,323,563,"European Hydrogen Observatory survey 2025, in JRC CETO 2025: alkaline 323.4, PEM 563"
+stack_life,Capital,Stack life,operating hours,40000,50000,80000,"IEA Global Hydrogen Review 2025, Assumptions Annex: 50,000 h economic optimum; up to 95,000 h reported"
+store_eur_kg,Capital,"Hydrogen storage in steel tanks, incl. compressor",EUR/kg,566,2270,2700,"Danish Energy Agency via PyPSA technology-data (2025): 68.1 EUR/kWh; low = 17.0 EUR/kWh (Stockl et al. 2021)"
+wacc,Finance,"Required return (real, before tax)",fraction,0.06,0.08,0.10,ASSUMPTION
+life,Finance,Plant life,years,20,25,30,"IEA Assumptions Annex 2025: 25 years for hydrogen-based plants"
+eff,Technical,Electrolyser system efficiency (LHV),fraction,0.58,0.63,0.68,"IEA Assumptions Annex 2025: 63% global average, 58% China; 68% = 2030s target range"
+eta,Technical,Catalyst activity (effectiveness factor),fraction,0.45,0.70,0.95,"ASSUMPTION; the low end also stands for an aged catalyst"
+k1_scale,Technical,Equilibrium constant of methanol synthesis vs Graaf (1986),ratio,1.00,1.00,1.17,"Step 1: formation data and Cantera sit 13-17% above Graaf"
+T_sep_C,Technical,Separator temperature,C,30,40,48,"Cooling water and season"
+power,Market,Average DK1 power price over the plant's life,EUR/MWh,55,75,110,"KYOS PPA report, March 2026: DK1 baseload 2027-2036 = 75.0. Actual: 70.6 in 2024, 81.1 in 2025, 129 in 2026"
+tariff,Market,Grid and system tariffs,EUR/MWh,5,11.8,16,"Energinet tariffs for 2027, 132/150 kV: see power_tariff() in emethanol/economics.py"
+co2_eur,Market,Biogenic CO2 delivered,EUR/t,30,50,80,"European Biogas Association (2025): 40-80 EUR/t for plants above 10,000 t/yr; IEA (2025): about 14-35 EUR/t for large sites"
+water_eur,Operating,Process and cooling water,EUR/m3,1.5,2.5,4.0,ASSUMPTION
+cat_eur_kg,Operating,Cu/ZnO/Al2O3 catalyst,EUR/kg,20,95,120,"ASSUMPTION: published techno-economic studies span about 20 to 95 EUR/kg"
+cat_life,Operating,Catalyst life,years,3,4,5,ASSUMPTION
+staff,Operating,Operating staff,people,15,20,25,"Turton operator formula for the synthesis plant (15) plus one electrolyser operator per shift (5)"
+wage,Operating,Loaded cost per person incl. supervision,EUR/yr,80000,100000,120000,ASSUMPTION
+ely_om,Operating,Electrolyser fixed O&M,fraction of capex per year,0.02,0.03,0.04,"IEA Assumptions Annex 2025"
+syn_om,Operating,Synthesis plant maintenance,fraction of capex per year,0.02,0.03,0.04,"Danish Energy Agency: 2.9% for methanol synthesis"
+insurance,Operating,Insurance and administration,fraction of capex per year,0.005,0.01,0.015,ASSUMPTION
+o2_eur,Credits,Oxygen sold,EUR/t,0,0,40,"ASSUMPTION: zero in the base case; there is no known buyer next to the plant"

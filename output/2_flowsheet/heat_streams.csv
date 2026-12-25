@@ -1,0 +1,58 @@
+stream,type,T_start_C,T_end_C,MW
+Reactor effluent (to 40 C),hot,246.4628,237.4861,0.3782
+Reactor effluent (to 40 C),hot,237.4861,228.5095,0.3778
+Reactor effluent (to 40 C),hot,228.5095,219.5328,0.3773
+Reactor effluent (to 40 C),hot,219.5328,210.5562,0.3769
+Reactor effluent (to 40 C),hot,210.5562,201.5796,0.3765
+Reactor effluent (to 40 C),hot,201.5796,192.6029,0.3762
+Reactor effluent (to 40 C),hot,192.6029,183.6263,0.3758
+Reactor effluent (to 40 C),hot,183.6263,174.6496,0.3755
+Reactor effluent (to 40 C),hot,174.6496,165.673,0.3752
+Reactor effluent (to 40 C),hot,165.673,156.6963,0.3749
+Reactor effluent (to 40 C),hot,156.6963,147.7197,0.3747
+Reactor effluent (to 40 C),hot,147.7197,138.7431,0.3745
+Reactor effluent (to 40 C),hot,138.7431,129.7664,0.3743
+Reactor effluent (to 40 C),hot,129.7664,120.7898,0.9298
+Reactor effluent (to 40 C),hot,120.7898,111.8131,0.9051
+Reactor effluent (to 40 C),hot,111.8131,102.8365,0.8459
+Reactor effluent (to 40 C),hot,102.8365,93.8599,0.7883
+Reactor effluent (to 40 C),hot,93.8599,84.8832,0.7302
+Reactor effluent (to 40 C),hot,84.8832,75.9066,0.6733
+Reactor effluent (to 40 C),hot,75.9066,66.9299,0.6202
+Reactor effluent (to 40 C),hot,66.9299,57.9533,0.5726
+Reactor effluent (to 40 C),hot,57.9533,48.9766,0.5317
+Reactor effluent (to 40 C),hot,48.9766,40.0,0.4975
+Reactor (boiling water at 245 C),hot,245.5,245.0,1.8388
+Column condenser,hot,69.3559,68.8559,3.052
+H2 compressor aftercooler,hot,166.5178,40.0,0.5453
+CO2 compressor stage 1 cooler,hot,124.2639,40.0,0.1653
+CO2 compressor stage 2 cooler,hot,142.573,40.0,0.2079
+CO2 compressor stage 3 cooler,hot,143.3033,40.0,0.2274
+CO2 compressor stage 4 cooler,hot,144.7692,40.0,0.3588
+Methanol product cooler,hot,68.8559,40.0,0.1372
+Waste-water cooler,hot,104.773,40.0,0.2357
+Reactor feed (40 to 225 C),cold,216.9565,225.0,0.349
+Reactor feed (40 to 225 C),cold,208.913,216.9565,0.3487
+Reactor feed (40 to 225 C),cold,200.8696,208.913,0.3484
+Reactor feed (40 to 225 C),cold,192.8261,200.8696,0.3481
+Reactor feed (40 to 225 C),cold,184.7826,192.8261,0.3479
+Reactor feed (40 to 225 C),cold,176.7391,184.7826,0.3476
+Reactor feed (40 to 225 C),cold,168.6957,176.7391,0.3474
+Reactor feed (40 to 225 C),cold,160.6522,168.6957,0.3471
+Reactor feed (40 to 225 C),cold,152.6087,160.6522,0.3469
+Reactor feed (40 to 225 C),cold,144.5652,152.6087,0.3466
+Reactor feed (40 to 225 C),cold,136.5217,144.5652,0.3464
+Reactor feed (40 to 225 C),cold,128.4783,136.5217,0.3462
+Reactor feed (40 to 225 C),cold,120.4348,128.4783,0.346
+Reactor feed (40 to 225 C),cold,112.3913,120.4348,0.3458
+Reactor feed (40 to 225 C),cold,104.3478,112.3913,0.3457
+Reactor feed (40 to 225 C),cold,96.3043,104.3478,0.3455
+Reactor feed (40 to 225 C),cold,88.2609,96.3043,0.3454
+Reactor feed (40 to 225 C),cold,80.2174,88.2609,0.3452
+Reactor feed (40 to 225 C),cold,72.1739,80.2174,0.3451
+Reactor feed (40 to 225 C),cold,64.1304,72.1739,0.345
+Reactor feed (40 to 225 C),cold,56.087,64.1304,0.3449
+Reactor feed (40 to 225 C),cold,48.0435,56.087,0.3449
+Reactor feed (40 to 225 C),cold,40.0,48.0435,0.3448
+Column reboiler,cold,104.773,105.273,3.1087
+Column feed preheat,cold,40.0,77.4818,0.3162

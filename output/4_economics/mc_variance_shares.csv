@@ -1,0 +1,29 @@
+key,label,share_of_variance
+power,Average DK1 power price over the plant's life,0.6555
+eff,Electrolyser system efficiency (LHV),0.108
+wacc,"Required return (real, before tax)",0.0612
+ely_capex_usd,"Electrolyser, installed, incl. EPC and contingency",0.0365
+tariff,Grid and system tariffs,0.0345
+synth_factor,Synthesis plant cost relative to the base estimate,0.0149
+co2_eur,Biogenic CO2 delivered,0.0128
+year_shape,Weather and price-shape year,0.0127
+o2_eur,Oxygen sold,0.0125
+fx,US dollars per euro,0.0115
+ely_om,Electrolyser fixed O&M,0.0095
+life,Plant life,0.0074
+stack_life,Stack life,0.0053
+insurance,Insurance and administration,0.0046
+stack_eur,Replacement stack,0.0038
+store_eur_kg,"Hydrogen storage in steel tanks, incl. compressor",0.0033
+eta,Catalyst activity (effectiveness factor),0.0026
+owners,Owner's costs (development and commissioning),0.0022
+location,Location factor Denmark vs US Gulf Coast,0.0014
+staff,Operating staff,0.0014
+syn_om,Synthesis plant maintenance,0.0013
+wage,Loaded cost per person incl. supervision,0.0008
+water_eur,Process and cooling water,0.0004
+cepci,Chemical Engineering Plant Cost Index,0.0002
+cat_eur_kg,Cu/ZnO/Al2O3 catalyst,0.0002
+T_sep_C,Separator temperature,0.0001
+cat_life,Catalyst life,0.0
+k1_scale,Equilibrium constant of methanol synthesis vs Graaf (1986),0.0

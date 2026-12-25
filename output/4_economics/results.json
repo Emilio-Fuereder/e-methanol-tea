@@ -1,0 +1,478 @@
+{
+  "rules": {
+    "spot": 1582.4572905231762,
+    "monthly": 1598.2035198077283,
+    "hourly": 1724.2969171510465,
+    "hourly_95": 1637.9124251350952,
+    "hourly_90": 1619.6804582798359,
+    "zone90": 1582.4572905231762,
+    "hourly_cavern": 1636.8476605861767,
+    "hourly_ppa_10pct_higher": 1823.9121949104683
+  },
+  "weather_years": {
+    "hourly": {
+      "2021": 1698.47483351006,
+      "2022": 1673.4453993045156,
+      "2023": 1698.4830933589033,
+      "2024": 1687.222941048745,
+      "2025": 1724.2969171510465,
+      "2026": 1680.7295987249825
+    },
+    "premium_over_spot": {
+      "2021": 169.89467047400035,
+      "2022": 133.7595205295213,
+      "2023": 100.98254443901328,
+      "2024": 127.0201273350599,
+      "2025": 141.8396266278703,
+      "2026": 115.4495708982272
+    }
+  },
+  "draft_delay_to_2035": {
+    "share_of_lifetime_value": 0.37403220138201365,
+    "saving_eur_t_at_most": 47.16299098805826
+  },
+  "base": {
+    "lcom_eur_t": 1724.2969171510465,
+    "lcom_eur_GJ": 86.64808628899732,
+    "parts_eur_t": {
+      "Electricity": 723.950691318218,
+      "Grid tariffs": 130.5949138254413,
+      "CO2": 73.82030545107075,
+      "Electrolyser capital": 330.75103502688853,
+      "Stack replacement": 49.30454273154972,
+      "Synthesis plant capital": 100.09065461442948,
+      "H2 storage capital": 50.61008909746818,
+      "Fixed operating cost": 234.98486971907442,
+      "Water, catalyst, working capital": 30.189815366906174,
+      "Oxygen credit": -0.0
+    },
+    "capex_MEUR": {
+      "Electrolyser": 135.79589511754068,
+      "Synthesis plant": 40.15931908748747,
+      "H2 storage": 20.778899,
+      "First catalyst charge": 0.9347323193723681,
+      "Owner's costs": 9.883442276220025,
+      "Total": 207.55228780062052
+    },
+    "opex_MEUR_per_yr": 49.63911375959115,
+    "electrolyser_MW": 68.2683,
+    "mwh_per_t": 11.067365578427227,
+    "stack_replacement_years": [
+      8.0,
+      16.0,
+      23.0
+    ],
+    "stack_cost_MEUR": 22.050660900000004,
+    "electricity_share": 0.4955907515949018,
+    "hydrogen_eur_kg": 6.595675363908505,
+    "hydrogen_share": 0.7760550867582845,
+    "supply": {
+      "ely_mw": 68.2683,
+      "ely_full_load_h": 6603.4361,
+      "store_t": 9.1537,
+      "syn_t_h": 5.5449,
+      "solar_gwh": 316.2502,
+      "wind_gwh": 702.2739,
+      "bought_gwh": 31.2603,
+      "sold_gwh": 441.439,
+      "curtailed_gwh": 157.5398,
+      "consumption_gwh": 464.8294,
+      "delivered_eur_per_mwh": 77.2131,
+      "energy_eur_per_mwh": 65.4131,
+      "exempt_hours": 1612.0
+    },
+    "if_stacks_average_3pct_more_power_eur_t": 40.427972582018356
+  },
+  "cash_flow": {
+    "npv_at_lcom_EUR": -2.4028122425079346e-07,
+    "price_for_zero_npv": 1724.2969171510476,
+    "price_with_22pct_tax": 1774.5286878287548,
+    "return_at_price": {
+      "875": null,
+      "1200": null,
+      "1500": 0.01998700152232954,
+      "1800": 0.09694853124793369,
+      "2200": 0.17500624376789742
+    },
+    "npv_MEUR_at_price": {
+      "875": -380.7742893463186,
+      "1200": -235.06359437208457,
+      "1500": -100.56141439586858,
+      "1800": 33.940765580347474,
+      "2200": 213.2770055486355
+    }
+  },
+  "tariff_check": {
+    "eur_per_mwh": 11.855437820913918,
+    "grid": 6.823107591041661,
+    "losses": 1.9104701254916652,
+    "system": 1.9248323259649076,
+    "capacity": 1.1970277784156846
+  },
+  "part_load": [
+    {
+      "load": 1.0,
+      "recycle_ratio": 5.779,
+      "co2_conversion_per_pass": 0.1976,
+      "T_max_C": 247.9501,
+      "carbon_to_crude_methanol": 0.9344
+    },
+    {
+      "load": 0.8,
+      "recycle_ratio": 5.2866,
+      "co2_conversion_per_pass": 0.2152,
+      "T_max_C": 248.0413,
+      "carbon_to_crude_methanol": 0.9398
+    },
+    {
+      "load": 0.6,
+      "recycle_ratio": 4.7308,
+      "co2_conversion_per_pass": 0.2393,
+      "T_max_C": 248.2589,
+      "carbon_to_crude_methanol": 0.9458
+    },
+    {
+      "load": 0.4,
+      "recycle_ratio": 4.0909,
+      "co2_conversion_per_pass": 0.2745,
+      "T_max_C": 248.7748,
+      "carbon_to_crude_methanol": 0.9527
+    },
+    {
+      "load": 0.3,
+      "recycle_ratio": 3.732,
+      "co2_conversion_per_pass": 0.299,
+      "T_max_C": 249.3092,
+      "carbon_to_crude_methanol": 0.9566
+    },
+    {
+      "load": 0.2,
+      "recycle_ratio": 3.3465,
+      "co2_conversion_per_pass": 0.3304,
+      "T_max_C": 250.3424,
+      "carbon_to_crude_methanol": 0.9607
+    }
+  ],
+  "design_economics": [
+    {
+      "design": "Base case",
+      "h2_kg_per_t": 202.8828,
+      "co2_t_per_t": 1.4764,
+      "recycle_ratio": 5.779,
+      "T_max_C": 247.9501,
+      "carbon_efficiency": 0.9303,
+      "steam_surplus_MW": 0.8375,
+      "synthesis_plant_MEUR": 38.7578,
+      "lcom_eur_t": 1724.2969,
+      "change_eur_t": 0.0
+    },
+    {
+      "design": "Purge 0.25%",
+      "h2_kg_per_t": 193.6352,
+      "co2_t_per_t": 1.4091,
+      "recycle_ratio": 7.1997,
+      "T_max_C": 247.6141,
+      "carbon_efficiency": 0.9747,
+      "steam_surplus_MW": -0.6611,
+      "synthesis_plant_MEUR": 38.381,
+      "lcom_eur_t": 1667.756,
+      "change_eur_t": -56.5409
+    },
+    {
+      "design": "Purge 0.5%",
+      "h2_kg_per_t": 196.8715,
+      "co2_t_per_t": 1.4327,
+      "recycle_ratio": 6.4064,
+      "T_max_C": 247.8129,
+      "carbon_efficiency": 0.9587,
+      "steam_surplus_MW": -0.1041,
+      "synthesis_plant_MEUR": 38.3333,
+      "lcom_eur_t": 1681.6897,
+      "change_eur_t": -42.6072
+    },
+    {
+      "design": "Purge 2%",
+      "h2_kg_per_t": 214.3209,
+      "co2_t_per_t": 1.5596,
+      "recycle_ratio": 5.1597,
+      "T_max_C": 248.023,
+      "carbon_efficiency": 0.8807,
+      "steam_surplus_MW": 2.5706,
+      "synthesis_plant_MEUR": 39.949,
+      "lcom_eur_t": 1810.0288,
+      "change_eur_t": 85.7319
+    },
+    {
+      "design": "Coolant 235 C",
+      "h2_kg_per_t": 209.0462,
+      "co2_t_per_t": 1.5213,
+      "recycle_ratio": 8.2884,
+      "T_max_C": 236.901,
+      "carbon_efficiency": 0.9029,
+      "steam_surplus_MW": 1.9564,
+      "synthesis_plant_MEUR": 47.8366,
+      "lcom_eur_t": 1802.9988,
+      "change_eur_t": 78.7019
+    },
+    {
+      "design": "Coolant 255 C",
+      "h2_kg_per_t": 199.8948,
+      "co2_t_per_t": 1.4547,
+      "recycle_ratio": 4.5061,
+      "T_max_C": 259.345,
+      "carbon_efficiency": 0.9442,
+      "steam_surplus_MW": 0.2614,
+      "synthesis_plant_MEUR": 35.9283,
+      "lcom_eur_t": 1692.1893,
+      "change_eur_t": -32.1076
+    },
+    {
+      "design": "Catalyst activity 0.45",
+      "h2_kg_per_t": 205.8808,
+      "co2_t_per_t": 1.4982,
+      "recycle_ratio": 7.0029,
+      "T_max_C": 247.2863,
+      "carbon_efficiency": 0.9168,
+      "steam_surplus_MW": 1.0867,
+      "synthesis_plant_MEUR": 40.7165,
+      "lcom_eur_t": 1753.7396,
+      "change_eur_t": 29.4426
+    },
+    {
+      "design": "Catalyst activity 0.95",
+      "h2_kg_per_t": 201.2269,
+      "co2_t_per_t": 1.4644,
+      "recycle_ratio": 5.084,
+      "T_max_C": 248.6077,
+      "carbon_efficiency": 0.938,
+      "steam_surplus_MW": 0.7024,
+      "synthesis_plant_MEUR": 37.5628,
+      "lcom_eur_t": 1707.7763,
+      "change_eur_t": -16.5206
+    },
+    {
+      "design": "Reaction heat +5.8% (Peng-Robinson)",
+      "h2_kg_per_t": 202.832,
+      "co2_t_per_t": 1.476,
+      "recycle_ratio": 5.7577,
+      "T_max_C": 248.1412,
+      "carbon_efficiency": 0.9305,
+      "steam_surplus_MW": 0.8298,
+      "synthesis_plant_MEUR": 38.714,
+      "lcom_eur_t": 1723.7635,
+      "change_eur_t": -0.5334
+    }
+  ],
+  "steam_credit": {
+    "surplus_GJ_per_t": 0.5742649239443155,
+    "eur_per_t_at_10_eur_GJ": 5.742649239443155
+  },
+  "tornado_top5": [
+    {
+      "key": "power",
+      "label": "Average DK1 power price over the plant's life",
+      "lcom_low": 1529.339309976694,
+      "lcom_high": 2065.472729706163,
+      "swing": 536.1334197294691
+    },
+    {
+      "key": "eff",
+      "label": "Electrolyser system efficiency (LHV)",
+      "lcom_low": 1840.4692521568463,
+      "lcom_high": 1625.2087490578642,
+      "swing": 215.2605030989821
+    },
+    {
+      "key": "wacc",
+      "label": "Required return (real, before tax)",
+      "lcom_low": 1641.4854512371055,
+      "lcom_high": 1814.1256130358965,
+      "swing": 172.64016179879104
+    },
+    {
+      "key": "ely_capex_usd",
+      "label": "Electrolyser, installed, incl. EPC and contingency",
+      "lcom_low": 1661.384730310847,
+      "lcom_high": 1787.2091039912457,
+      "swing": 125.8243736803986
+    },
+    {
+      "key": "tariff",
+      "label": "Grid and system tariffs",
+      "lcom_low": 1648.2965596852484,
+      "lcom_high": 1771.2383144093333,
+      "swing": 122.94175472408483
+    }
+  ],
+  "catalyst_activity_swing": 34.67796584076723,
+  "monte_carlo": {
+    "draws": 20000,
+    "P5": 1500.2938031797187,
+    "P10": 1539.2782555964475,
+    "P25": 1613.062593935234,
+    "P50": 1703.6473612440377,
+    "P75": 1801.6566812824885,
+    "P90": 1891.7029603154847,
+    "P95": 1941.6337675493571,
+    "mean": 1710.178896573085,
+    "sd": 135.58484629192077,
+    "linear_fit_r2": 0.9961325431855539,
+    "variance_shares_top": {
+      "power": 0.6555294788149278,
+      "eff": 0.10796130184240134,
+      "wacc": 0.06123098794884609,
+      "ely_capex_usd": 0.036453352452630206,
+      "tariff": 0.034521275930159294,
+      "synth_factor": 0.014910825855906256
+    },
+    "prob_below_posted_fossil_price": 0.0,
+    "prob_below_fueleu_ceiling_2030": 1.0
+  },
+  "surrogate_max_error_pct": {
+    "h2_kg_per_t": 0.009723133018590957,
+    "co2_t_per_t": 0.009691283006385554,
+    "loop_mwh_per_t": 0.07754639388712903,
+    "recycle_ratio": 0.12292170470376007
+  },
+  "cost_down_path": [
+    {
+      "step": "Base case",
+      "lcom": 1724.2969171510465,
+      "change": 0.0
+    },
+    {
+      "step": "Electrolyser at the 2030 cost, $1,700/kW",
+      "lcom": 1619.443272417381,
+      "change": -104.85364473366553
+    },
+    {
+      "step": "Efficiency 63% to 68%",
+      "lcom": 1528.0649311428506,
+      "change": -91.37834127453038
+    },
+    {
+      "step": "Power at \u20ac55/MWh",
+      "lcom": 1347.0099588028218,
+      "change": -181.05497234002883
+    },
+    {
+      "step": "Required return 6%",
+      "lcom": 1280.8861646158982,
+      "change": -66.12379418692353
+    },
+    {
+      "step": "Oxygen sold at \u20ac40/t",
+      "lcom": 1216.001045415733,
+      "change": -64.88511920016526
+    }
+  ],
+  "rfnbo": {
+    "limit_g_per_mj": 28.2,
+    "cases": {
+      "Matched power": {
+        "parts_g_per_mj": {
+          "Compressors, pumps, fans (grid power)": 0.8522668237007828,
+          "Unmatched electrolyser power": 0.0,
+          "CO2 purification (0.123 MWh/t CO2, grid power)": 0.46352607196574797,
+          "CO2 delivery by road": 0.3709563087993505,
+          "Water, chemicals, catalyst": 0.5,
+          "Methanol delivery by road": 1.5075376884422111
+        },
+        "total_g_per_mj": 3.6942868929080923,
+        "saving": 0.9606990756073607,
+        "is_below_limit": 1.0
+      },
+      "Hourly matching, 90%": {
+        "parts_g_per_mj": {
+          "Compressors, pumps, fans (grid power)": 0.8522668237007828,
+          "Unmatched electrolyser power": 2.7397019326039045,
+          "CO2 purification (0.123 MWh/t CO2, grid power)": 0.46352607196574797,
+          "CO2 delivery by road": 0.3709563087993505,
+          "Water, chemicals, catalyst": 0.5,
+          "Methanol delivery by road": 1.5075376884422111
+        },
+        "total_g_per_mj": 6.433988825511997,
+        "saving": 0.9315533103668936,
+        "is_below_limit": 1.0
+      },
+      "All grid power, DK1 2025": {
+        "parts_g_per_mj": {
+          "Compressors, pumps, fans (grid power)": 0.8522668237007828,
+          "Unmatched electrolyser power": 27.397019326039047,
+          "CO2 purification (0.123 MWh/t CO2, grid power)": 0.46352607196574797,
+          "CO2 delivery by road": 0.3709563087993505,
+          "Water, chemicals, catalyst": 0.5,
+          "Methanol delivery by road": 1.5075376884422111
+        },
+        "total_g_per_mj": 31.091306218947143,
+        "saving": 0.66924142320269,
+        "is_below_limit": 0.0
+      },
+      "All grid power, DK1 2021": {
+        "parts_g_per_mj": {
+          "Compressors, pumps, fans (grid power)": 3.4685507670409024,
+          "Unmatched electrolyser power": 111.50023649322524,
+          "CO2 purification (0.123 MWh/t CO2, grid power)": 1.886455823164498,
+          "CO2 delivery by road": 0.3709563087993505,
+          "Water, chemicals, catalyst": 0.5,
+          "Methanol delivery by road": 1.5075376884422111
+        },
+        "total_g_per_mj": 119.2337370806722,
+        "saving": -0.26844401149651276,
+        "is_below_limit": 0.0
+      }
+    },
+    "verdict_matched": 1.0,
+    "dk1_2025_g_per_kwh": 50.79445423539635,
+    "max_grid_g_per_kwh": 45.67958355380542,
+    "renewable_share": {
+      "2021": 0.6942712489863381,
+      "2022": 0.82379596857203,
+      "2023": 0.8170446704874016,
+      "2024": 0.8582059991674683,
+      "2025": 0.811681793820202,
+      "2026": 0.8808783742905357
+    },
+    "zone_g_per_mj": {
+      "2021": 57.42305184118383,
+      "2022": 48.739610759906654,
+      "2023": 33.46100422938466,
+      "2024": 23.387986032868444,
+      "2025": 14.10957062094343,
+      "2026": 14.88262395320098
+    },
+    "footprint_kg_per_t": {
+      "wind_and_solar_farms": 241.3790130641047,
+      "supply_chain": 73.51630916887103,
+      "cradle_to_grave": 314.89532223297573,
+      "cradle_to_gate": -1058.603128233445,
+      "fossil_comparator": 1870.6,
+      "avoided": 1555.7046777670241
+    }
+  },
+  "market": {
+    "fossil_posted_eur_t": 875.0,
+    "fossil_realised_eur_t": 461.1211573236889,
+    "iea_europe_2030_low": 849.9095840867992,
+    "iea_europe_2030_high": 2622.0614828209764,
+    "literature_germany": 2169.0,
+    "fueleu_2030": {
+      "avoided_penalty": 2282.6730154226157,
+      "avoided_ets": 128.4685756097561,
+      "fuel_replaced": 242.6829268292683,
+      "ceiling": 2653.82451786164
+    },
+    "fueleu_2035": {
+      "avoided_penalty": 1117.7949666421275,
+      "avoided_ets": 128.4685756097561,
+      "fuel_replaced": 242.6829268292683,
+      "ceiling": 1488.946469081152
+    },
+    "gap_to_posted": 849.2969171510465,
+    "gap_to_realised": 1263.1757598273575,
+    "abatement_cost_eur_tco2e_vs_posted": 545.9242549621192,
+    "abatement_cost_eur_tco2e_vs_realised": 811.9637215724342,
+    "lcom_change_per_1_eur_mwh": 9.747880358717794,
+    "power_price_for_posted_parity": -12.126317301534911
+  }
+}
