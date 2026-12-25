@@ -1,5 +1,7 @@
 # What Does e-Methanol Cost?
 
+[![Tests](https://github.com/Emilio-Fuereder/e-methanol-tea/actions/workflows/tests.yml/badge.svg)](https://github.com/Emilio-Fuereder/e-methanol-tea/actions/workflows/tests.yml) [![Python 3.13](https://img.shields.io/badge/python-3.13-blue)](requirements.txt) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
+
 A plant the size of Kassø in Denmark, modelled from reaction kinetics to cash flow, under EU rules for renewable fuels.
 
 Emilio Füreder, BSc Chemistry, ETH Zürich · December 2026 · [paper](paper/what_does_e_methanol_cost.pdf) · [Excel model](model/e-methanol_TEA.xlsx)
@@ -44,6 +46,8 @@ $$\mathrm{CO_2 + 3H_2 \rightleftharpoons CH_3OH + H_2O} \qquad \Delta H^\circ_{2
 ## Run it
 
 ```bash
+git clone https://github.com/Emilio-Fuereder/e-methanol-tea.git
+cd e-methanol-tea
 pip install -r requirements.txt
 python run_all.py            # about 2 minutes; uses the saved power optimisation
 python run_all.py --power    # also solves the 18 power cases again (about 20 minutes more)
